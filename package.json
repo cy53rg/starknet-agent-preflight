@@ -1,0 +1,80 @@
+{
+  "name": "starknet-agent-preflight",
+  "version": "0.1.0",
+  "description": "Zero-custody Starknet preflight verifier, Cairo AA session-key policy evaluator, x402 STRK/USDC HTTP 402 payment rail, CLI, and 7-tool MCP server for Starknet AI agents.",
+  "license": "MIT",
+  "author": "MeshFrontLab <genesissolomon17@yahoo.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cy53rg/starknet-agent-preflight.git"
+  },
+  "homepage": "https://cy53rg.github.io/starknet-agent-preflight/",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "starknet-agent-preflight": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./starknet": {
+      "types": "./dist/starknet/preflight.d.ts",
+      "import": "./dist/starknet/preflight.js"
+    },
+    "./x402": {
+      "types": "./dist/x402/index.d.ts",
+      "import": "./dist/x402/index.js"
+    },
+    "./policy": {
+      "types": "./dist/policy/index.d.ts",
+      "import": "./dist/policy/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
+      "import": "./dist/mcp/server.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "node dist/cli/index.js",
+    "mcp": "node dist/cli/index.js mcp"
+  },
+  "keywords": [
+    "starknet",
+    "cairo",
+    "account-abstraction",
+    "session-keys",
+    "x402",
+    "strk",
+    "usdc",
+    "mcp",
+    "ai-agents",
+    "preflight",
+    "security",
+    "json-rpc"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}
