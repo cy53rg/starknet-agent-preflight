@@ -32,7 +32,8 @@
         <h1>starknet-agent-preflight Workbench</h1>
         <p class="sub">Probe live Starknet JSON-RPC contract classes (Cairo 2 vs Cairo 0, AA entrypoints, upgradeability), generate Starknet x402 STRK/USDC challenges, and simulate Account Abstraction session-key policies.</p>
       </div>
-      <div>
+      <div style="display:flex; gap:1rem; align-items:center;">
+        <a href="#demo">36s Demo Video</a>
         <a href="https://github.com/cy53rg/starknet-agent-preflight" target="_blank">GitHub Repo</a>
       </div>
     </header>
@@ -74,6 +75,15 @@
         <pre id="outPol">Blocks high-risk admin/upgrade selectors even if accidentally allowlisted.</pre>
       </section>
     </div>
+
+    <section class="card" id="demo">
+      <h2>4. 36-Second Architecture &amp; Verification Walkthrough</h2>
+      <p class="sub">Walks through pure JSON-RPC Starknet preflight, fail-closed Cairo AA session-key guardrails, Cairo 2/0 x402 STRK/USDC settlement verification, and 7/7 passing Vitest suites.</p>
+      <video controls preload="metadata" style="width:100%; border-radius:10px; border:1px solid var(--border); background:#050510;">
+        <source src="./demo.webm" type="video/webm" />
+        Your browser does not support WebM video playback. <a href="./demo.webm">Download demo.webm</a>.
+      </video>
+    </section>
   </div>
   <script>
     const BLOCKED = new Set(["upgrade","replace_class","replace_class_hash","set_implementation","set_owner","transfer_ownership","change_owner","revoke_all_sessions"]);
