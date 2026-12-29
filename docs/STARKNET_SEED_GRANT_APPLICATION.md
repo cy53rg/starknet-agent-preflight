@@ -9,11 +9,11 @@ Contact Email: `genesissolomon17@yahoo.com`
 X Handle: `@o_optiq` (`https://x.com/o_optiq`)
 
 ## 1. Executive Summary
-Starknet's native Account Abstraction and session keys make it uniquely suited for autonomous AI agents, yet agent developers lack a lightweight, zero-custody preflight and payment verification layer. `starknet-agent-preflight` ships today as a tested TypeScript SDK, CLI, 7-tool MCP server, and live browser workbench that checks deployed Cairo 2/Cairo 0 contracts, verifies AA account deployment and STRK/ETH fee balances, enforces session-key selector/spend policies (hard-blocking admin upgrade selectors), and gates HTTP APIs/MCP tools behind verified on-chain STRK/USDC x402 transfers.
+Starknet's native Account Abstraction and session keys make it uniquely suited for autonomous AI agents, yet agent developers lack a lightweight, zero-custody preflight, post-quantum readiness, and payment verification layer. `starknet-agent-preflight` ships today as a post-quantum hardened TypeScript SDK, CLI, 8-tool MCP server, and live browser workbench that checks deployed Cairo 2/Cairo 0 contracts, verifies AA account deployment and STRK/ETH fee balances, enforces session-key selector/spend policies (hard-blocking admin upgrade selectors), audits quantum readiness (`starknet_pq_readiness`), and gates HTTP APIs/MCP tools behind verified on-chain STRK/USDC x402 transfers.
 
 ## 2. Working MVP Proof (Shipped Today)
 - Pure JSON-RPC v0.7/v0.8 client with automatic public RPC fallback and zero heavy native dependencies.
-- Full TypeScript strict build + automated Vitest suite covering preflight, x402 Transfer verification, atomic `FileReplayStore`, AA session-key policy evaluation, and `InMemoryTransport` MCP E2E across all 7 tools.
+- Full TypeScript strict build + automated Vitest suite covering preflight, x402 Transfer verification, atomic `FileReplayStore`, AA session-key policy evaluation, Post-Quantum security (`src/pq/index.ts`, `cbom.json`: NIST FIPS 203 `X25519+ML-KEM-768` HNDL encryption, NIST FIPS 204 `Ed25519+ML-DSA-65` + zero-dependency `WOTS+-SHA256` receipt co-signing, deterministic PQ readiness scoring, and CI tamper/downgrade/budget tests), and `InMemoryTransport` MCP E2E across all 8 tools.
 - Interactive GitHub Pages workbench at https://cy53rg.github.io/starknet-agent-preflight/.
 
 ## 3. 3-Month Execution Roadmap (`$15,000 STRK`)
