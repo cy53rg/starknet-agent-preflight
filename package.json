@@ -35,6 +35,10 @@
       "types": "./dist/policy/index.d.ts",
       "import": "./dist/policy/index.js"
     },
+    "./pq": {
+      "types": "./dist/pq/index.d.ts",
+      "import": "./dist/pq/index.js"
+    },
     "./mcp": {
       "types": "./dist/mcp/server.d.ts",
       "import": "./dist/mcp/server.js"
@@ -42,6 +46,7 @@
   },
   "files": [
     "dist/",
+    "cbom.json",
     "SKILL.md",
     "README.md",
     "LICENSE"

@@ -13,7 +13,7 @@ function parseJson(res: unknown): Record<string, unknown> {
 }
 
 describe("starknet-agent-preflight MCP server end-to-end", () => {
-  it("lists and invokes all 7 Starknet MCP tools over InMemoryTransport", async () => {
+  it("lists and invokes all 8 Starknet MCP tools over InMemoryTransport", async () => {
     const server = createStarknetPreflightMcpServer({
       nowUnix: () => 1_800_000_000,
     });
@@ -25,6 +25,7 @@ describe("starknet-agent-preflight MCP server end-to-end", () => {
     expect(tools.map((t) => t.name).sort()).toEqual([
       "starknet_evaluate_session_policy",
       "starknet_list_tokens",
+      "starknet_pq_readiness",
       "starknet_preflight_account",
       "starknet_preflight_contract",
       "starknet_preflight_network",
@@ -52,6 +53,10 @@ describe("starknet-agent-preflight MCP server end-to-end", () => {
       },
     }));
     expect(pol.allowed).toBe(true);
+
+    const pq = parseJson(await client.callTool({ name: "starknet_pq_readiness", arguments: { hasHybridReceipts: true, hasCbom: true, tlsHybridKex: true } }));
+    expect(pq.chain).toBe("starknet-mainnet");
+    expect(pq.pqReadiness).toBe("PASS");
 
     await client.close();
     await server.close();

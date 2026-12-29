@@ -21,6 +21,7 @@ import {
   type ReplayStore
 } from "../x402/index.js";
 import { evaluateSessionKeyPolicy } from "../policy/index.js";
+import { evaluatePqReadiness } from "../pq/index.js";
 
 export interface McpServerDeps {
   fetchImpl?: FetchLike;
@@ -282,6 +283,26 @@ export function createStarknetPreflightMcpServer(
         defaultRpcs: STARKNET_PUBLIC_RPCS[network],
         tokens: getStarknetTokens(network)
       });
+    }
+  );
+
+  server.tool(
+    "starknet_pq_readiness",
+    "Evaluate post-quantum readiness for a Starknet native AA account, Cairo validator, or x402 rail and return a deterministic PASS/WARN/FAIL score and migration guidance.",
+    {
+      address: z.string().optional(),
+      chain: z.string().default("starknet-mainnet"),
+      outboundTxCount: z.number().int().nonnegative().default(0),
+      isSmartAccount: z.boolean().default(true),
+      staticUpgradeAdmin: z.boolean().default(false),
+      hardcodedEcrecoverOrBn254: z.boolean().default(false),
+      hasHybridReceipts: z.boolean().default(false),
+      hasCbom: z.boolean().default(false),
+      tlsHybridKex: z.boolean().default(false)
+    },
+    async (args) => {
+      const report = evaluatePqReadiness({ ...args, chain: args.chain ?? "starknet-mainnet" });
+      return jsonResult(report, report.pqReadiness === "FAIL");
     }
   );
 
